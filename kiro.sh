@@ -4,7 +4,7 @@
 # Usage: ./kiro.sh [build|run|login|chat|--help]
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMAGE_NAME="kiro-cli"
+IMAGE_NAME="kiro-cli:latest"
 CONTAINER_NAME="kiro-cli-run"
 
 # Colors for output
@@ -17,7 +17,7 @@ NC='\033[0m' # No Color
 build_image() {
     echo -e "${YELLOW}Building kiro-cli Docker image...${NC}"
     cd "$SCRIPT_DIR"
-    docker build -t "$IMAGE_NAME" .
+    docker build -t kiro-cli:latest .
     if [ $? -eq 0 ]; then
         echo -e "${GREEN}✓ Build successful!${NC}"
     else
